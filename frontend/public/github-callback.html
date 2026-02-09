@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linking installation...</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 480px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .loading {
+      color: #666;
+    }
+
+    .ok {
+      color: #1a7f37;
+    }
+
+    .err {
+      color: #cf2222;
+    }
+  </style>
+</head>
+
+<body>
+  <p id="msg" class="loading">Linking installation...</p>
+  <script>
+    (function () {
+      // Edit to your backend (ngrok or real domain). Change when ngrok URL changes.
+      var BACKEND_URL = "https://0a53-205-198-78-220.ngrok-free.app";
+      var qs = window.location.search;
+      if (!qs) {
+        document.getElementById("msg").textContent = "Missing query (no installation_id or state).";
+        document.getElementById("msg").className = "err";
+        return;
+      }
+      var url = BACKEND_URL + "/github/setup-callback" + qs;
+      fetch(url, { headers: { "Ngrok-Skip-Browser-Warning": "1" } })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var msg = document.getElementById("msg");
+          var isSuccess = html.indexOf("Installation linked") !== -1 || html.indexOf("Token saved") !== -1;
+          if (isSuccess) {
+            msg.textContent = "Linked successfully. Closing...";
+            msg.className = "ok";
+            if (window.opener) {
+              try { window.opener.postMessage({ type: "github-app-install-success" }, "*"); } catch (e) { }
+            }
+            setTimeout(function () { window.close(); }, 600);
+          } else {
+            msg.textContent = "Linked. You can close this window.";
+            msg.className = "ok";
+          }
+        })
+        .catch(function (e) {
+          document.getElementById("msg").textContent = "Failed to reach backend: " + e.message;
+          document.getElementById("msg").className = "err";
+        });
+    })();
+  </script>
+</body>
+
+</html>

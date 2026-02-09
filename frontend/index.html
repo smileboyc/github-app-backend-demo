@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026githubApp – Install</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="card">
+      <div class="badge">GitHub App</div>
+      <h1>2026githubApp</h1>
+      <p class="desc">Install the app on your account or repositories to enable PR comments and README previews on pull
+        requests.</p>
+      <a href="#" class="cta" id="install-cta" role="button">
+        <svg class="octicon" viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+          <path
+            d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.7 1.48.92 1.12.42 2.2.63 3.4.63 1.2 0 2.28-.21 3.4-.63.02-.31.36-.73.7-.92-.6-.01-1.09-.47-1.23-.82-.72-1.21-1.87-.87-2.33-.66-.07-.52-.28-.87-.51-1.07-1.78-.2-3.64-1.88-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21-.15.46-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+        </svg>
+        Open &amp; Install on GitHub
+      </a>
+      <p class="hint">You will be taken to GitHub to choose repositories and complete the installation.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var API_BASE = "https://0a53-205-198-78-220.ngrok-free.app";
+      var el = document.getElementById("install-cta");
+      var w = 500;
+      var h = 600;
+      var left = Math.round((screen.width - w) / 2);
+      var top = Math.round((screen.height - h) / 2);
+      var features = "noopener,noreferrer,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top + ",scrollbars=yes,resizable=yes";
+      if (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          fetch(API_BASE + "/github/install-url", {
+            headers: { "Ngrok-Skip-Browser-Warning": "1" }
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              window.open(data.url, "_blank", features);
+            })
+            .catch(function (err) {
+              console.error(err);
+              alert("Failed to get install URL. Is the backend running on " + API_BASE + "?");
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
